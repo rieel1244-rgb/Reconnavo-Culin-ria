@@ -1,785 +1,145 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recôncavo Culinária — Gastronomia Baiana em Salvador</title>
-  <style>
-    :root {
-      --bg: #fdf8ee;
-      --surface: #fffdf8;
-      --surface-warm: #f6ead2;
-      --ink: #2a1a10;
-      --muted: #674b36;
-      --gold: #e6b83a;
-      --yellow-wall: #efc637;
-      --terracotta: #b8562b;
-      --wood: #5c3319;
-      --wood-dark: #3a1e0e;
-      --border: #e3cfa9;
-      --radius: 16px;
-      --shadow: 0 10px 28px rgba(58, 30, 14, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Cabeçalho */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(253, 248, 238, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 64px;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--wood-dark);
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--terracotta);
-      font-weight: 600;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--wood);
-    }
-
-    nav a:hover {
-      color: var(--terracotta);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--terracotta);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #9c441e;
-    }
-
-    .btn-secondary {
-      background: var(--gold);
-      color: var(--wood-dark);
-    }
-
-    .btn-secondary:hover {
-      background: #d7a828;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 40px 0 36px;
-      background:
-        radial-gradient(circle at top right, rgba(239, 198, 55, 0.28), transparent 55%),
-        linear-gradient(180deg, var(--surface-warm) 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--wood-dark);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    h1 {
-      font-size: clamp(1.9rem, 4.2vw, 2.85rem);
-      line-height: 1.12;
-      color: var(--wood-dark);
-      margin-bottom: 14px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 22px;
-      max-width: 56ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .meta-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .meta-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .meta-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .meta-value {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--wood-dark);
-      margin-top: 2px;
-    }
-
-    /* Cartão ilustrativo do espaço */
-    .scene-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .courtyard-visual {
-      background: var(--yellow-wall);
-      padding: 20px;
-      border-bottom: 4px solid var(--wood);
-      position: relative;
-    }
-
-    .slats-box {
-      background: var(--wood);
-      color: var(--bg);
-      border-radius: 12px;
-      padding: 16px;
-      border: 2px solid var(--wood-dark);
-    }
-
-    .slats-tag {
-      display: inline-block;
-      background: var(--terracotta);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .slats-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .slats-desc {
-      font-size: 0.86rem;
-      color: #f6ead2;
-    }
-
-    .scene-body {
-      padding: 18px;
-    }
-
-    .scene-body h2 {
-      font-size: 1.05rem;
-      color: var(--wood-dark);
-      margin-bottom: 6px;
-    }
-
-    .scene-body p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Seções gerais */
-    section {
-      padding: 44px 0;
-    }
-
-    .section-head {
-      margin-bottom: 22px;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--terracotta);
-      margin-bottom: 4px;
-    }
-
-    .section-title {
-      font-size: clamp(1.45rem, 3vw, 2rem);
-      color: var(--wood-dark);
-      line-height: 1.2;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      margin-top: 6px;
-      max-width: 60ch;
-      font-size: 0.95rem;
-    }
-
-    /* Filtros e cardápio */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--wood);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: var(--wood-dark);
-      color: #fff;
-      border-color: var(--wood-dark);
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .dish-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(58, 30, 14, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .dish-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .dish-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--wood-dark);
-    }
-
-    .dish-cat {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--terracotta);
-      text-transform: uppercase;
-    }
-
-    .dish-desc {
-      font-size: 0.89rem;
-      color: var(--muted);
-    }
-
-    .dish-foot {
-      font-size: 0.8rem;
-      color: var(--wood);
-      font-weight: 600;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    /* Ambiente e experiência */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .feature-card h3 {
-      font-size: 1rem;
-      color: var(--wood-dark);
-      margin-bottom: 6px;
-    }
-
-    .feature-card p {
-      font-size: 0.89rem;
-      color: var(--muted);
-    }
-
-    /* Reserva / Contato */
-    .reserve-box {
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--wood-dark);
-      margin-bottom: 4px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-
-    .preview-msg {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.88rem;
-      color: var(--wood-dark);
-      white-space: pre-line;
-      margin-bottom: 12px;
-    }
-
-    footer {
-      background: var(--wood-dark);
-      color: #f6ead2;
-      padding: 28px 0;
-      font-size: 0.86rem;
-    }
-
-    .footer-wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    @media (max-width: 820px) {
-      .hero-grid,
-      .menu-grid,
-      .features-grid,
-      .reserve-box {
-        grid-template-columns: 1fr;
-      }
-
-      .meta-strip {
-        grid-template-columns: 1fr;
-      }
-
-      nav {
-        gap: 10px;
-        font-size: 0.82rem;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recôncavo Culinária | Gastronomia Baiana em Salvador</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Google (Playfair Display & Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            terracotta: '#C85A32',
+                            terracottaDark: '#9E3C1B',
+                            amber: '#E59B28',
+                            yellowBg: '#F3E5C8',
+                            woodDark: '#3D2314',
+                            woodLight: '#8C5A3C',
+                            leafGreen: '#2D5A39',
+                            warmWhite: '#FDFBF7'
+                        }
+                    },
+                    fontFamily: {
+                        title: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FDFBF7;
+            color: #3D2314;
+        }
+        .font-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3E5C8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C85A32;
+            border-radius: 4px;
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <div class="container nav-wrap">
-      <a href="#topo" class="brand">
-        <span class="brand-name">Recôncavo Culinária</span>
-        <span class="brand-sub">Salvador • Culinária Baiana</span>
-      </a>
-      <nav>
-        <a href="#cardapio">Cardápio</a>
-        <a href="#ambiente">Ambiente</a>
-        <a href="#reserva">Reservas</a>
-      </nav>
+<body class="antialiased selection:bg-brand-terracotta selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-brand-woodDark text-brand-yellowBg text-xs md:text-sm py-2 px-4 text-center font-medium flex justify-between items-center max-w-full overflow-hidden">
+        <div class="container mx-auto flex justify-between items-center">
+            <span class="flex items-center gap-2">
+                <i class="fa-solid fa-clock text-brand-amber"></i> Horário: Terça a Domingo, das 12:00 às 22:00
+            </span>
+            <div class="hidden md:flex items-center gap-4">
+                <span class="flex items-center gap-1 text-amber-400">
+                    <i class="fa-solid fa-star"></i> 4.8★ no Google (815 avaliações)
+                </span>
+                <span class="text-xs opacity-70">|</span>
+                <span><i class="fa-solid fa-location-dot text-brand-terracotta"></i> Pelourinho / Centro Histórico - Salvador, BA</span>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <main id="topo">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="badge-row">
-            <span class="badge">★ 4,8 (815 avaliações)</span>
-            <span class="badge">R$ 80–160</span>
-            <span class="badge">Abre às 14:00</span>
-          </div>
-          <h1>Sabores tradicionais da Bahia à mesa, com calma e acolhimento.</h1>
-          <p>
-            No Recôncavo Culinária, os pratos chegam na panela e nos potinhos de barro,
-            acompanhados de mesas em madeira, área externa arborizada e hospitalidade em Salvador.
-          </p>
-          <div class="hero-actions">
-            <a href="#cardapio" class="btn btn-primary">Ver destaques do cardápio</a>
-            <a href="#reserva" class="btn btn-secondary">Montar pedido / reserva</a>
-          </div>
-          <div class="meta-strip">
-            <div class="meta-box">
-              <div class="meta-label">Avaliação</div>
-              <div class="meta-value">4,8 / 5 (815)</div>
-            </div>
-            <div class="meta-box">
-              <div class="meta-label">Faixa de preço</div>
-              <div class="meta-value">R$ 80–160</div>
-            </div>
-            <div class="meta-box">
-              <div class="meta-label">Abertura</div>
-              <div class="meta-value">A partir das 14:00</div>
-            </div>
-          </div>
-        </div>
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-brand-warmWhite/95 backdrop-blur-md border-b border-amber-900/10 shadow-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-title text-2xl font-bold shadow-md group-hover:scale-105 transition-transform">
+                    R
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-title text-xl md:text-2xl font-bold text-brand-woodDark leading-none">Recôncavo</span>
+                    <span class="text-xs uppercase tracking-widest text-brand-terracotta font-semibold mt-0.5">Culinária Baiana</span>
+                </div>
+            </a>
 
-        <aside class="scene-card">
-          <div class="courtyard-visual">
-            <div class="slats-box">
-              <span class="slats-tag">Pátio &amp; Salão</span>
-              <div class="slats-title">Madeira ripada, paredes amarelas e pendentes de fibra</div>
-              <p class="slats-desc">
-                Espaço pensado para encontros tranquilos, almoços e jantares em família,
-                com mesas e cadeiras de madeira e ferro e sombra natural no quintal.
-              </p>
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-brand-woodDark">
+                <a href="#inicio" class="hover:text-brand-terracotta transition-colors py-1">Início</a>
+                <a href="#sobre" class="hover:text-brand-terracotta transition-colors py-1">Sobre Nós</a>
+                <a href="#cardapio" class="hover:text-brand-terracotta transition-colors py-1">Cardápio</a>
+                <a href="#ambiente" class="hover:text-brand-terracotta transition-colors py-1">Ambiente & Fotos</a>
+                <a href="#contato" class="hover:text-brand-terracotta transition-colors py-1">Localização & Contato</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="#reserva" class="bg-brand-terracotta hover:bg-brand-terracottaDark text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Reservar Mesa</span>
+                </a>
             </div>
-          </div>
-          <div class="scene-body">
-            <h2>Gastronomia, conforto e hospitalidade</h2>
-            <p>
-              Do tempero servido em barro ao cuidado no salão coberto e na área externa,
-              tudo é preparado para partilhar à mesa.
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
 
-    <section id="cardapio">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Cardápio da casa</div>
-          <h2 class="section-title">Pratos principais e acompanhamentos</h2>
-          <p class="section-sub">
-            Filtre por categoria para explorar as especialidades servidas na casa.
-          </p>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Categorias do cardápio">
-          <button class="filter-btn active" data-filter="todos">Todos</button>
-          <button class="filter-btn" data-filter="pratos">Pratos principais</button>
-          <button class="filter-btn" data-filter="acompanhamentos">Acompanhamentos</button>
-        </div>
-
-        <div class="menu-grid" id="menuGrid">
-          <article class="dish-card" data-category="pratos">
-            <div>
-              <div class="dish-cat">Prato principal</div>
-              <h3 class="dish-name">Moqueca Tradicional na Panela</h3>
-              <p class="dish-desc">
-                Preparo encorpado finalizado com rodelas de pimentão, tomate, cebola e coentro fresco,
-                servido quente à mesa.
-              </p>
-            </div>
-            <div class="dish-foot">Ideal para compartilhar • Vai à mesa com guarnições</div>
-          </article>
-
-          <article class="dish-card" data-category="pratos">
-            <div>
-              <div class="dish-cat">Prato principal</div>
-              <h3 class="dish-name">Feijoada &amp; Caldos no Barro</h3>
-              <p class="dish-desc">
-                Servida em panela e potinhos de barro que mantêm o calor e realçam o sabor
-                típico da culinária regional.
-              </p>
-            </div>
-            <div class="dish-foot">Servida em louça de barro • Sabor marcante</div>
-          </article>
-
-          <article class="dish-card" data-category="acompanhamentos">
-            <div>
-              <div class="dish-cat">Acompanhamentos</div>
-              <h3 class="dish-name">Arroz Branco &amp; Farofas</h3>
-              <p class="dish-desc">
-                Arroz soltinho finalizado com ervas e porções em potinhos de barro com farinha seca,
-                farofa amarela e vinagrete.
-              </p>
-            </div>
-            <div class="dish-foot">Porções individuais e para a mesa</div>
-          </article>
-
-          <article class="dish-card" data-category="acompanhamentos">
-            <div>
-              <div class="dish-cat">Acompanhamentos</div>
-              <h3 class="dish-name">Caldos, Molhos &amp; Guarnições</h3>
-              <p class="dish-desc">
-                Complementos servidos à parte para equilibrar o prato principal conforme o gosto de
-                quem está à mesa.
-              </p>
-            </div>
-            <div class="dish-foot">Combina com moqueca e pratos de panela</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="ambiente" style="background: var(--surface-warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">A experiência</div>
-          <h2 class="section-title">Um lugar que reúne boa gastronomia e conforto</h2>
-          <p class="section-sub">
-            Detalhes do espaço que tornam a visita leve e acolhedora em Salvador.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <h3>Salão coberto e arejado</h3>
-            <p>
-              Painéis de madeira ripada, iluminação suave com pendentes de fibra e piso cerâmico
-              em um ambiente acolhedor.
-            </p>
-          </div>
-          <div class="feature-card">
-            <h3>Área externa arborizada</h3>
-            <p>
-              Mesas espalhadas sob a copa das árvores e junto à fachada amarela, perfeitas para
-              aproveitar o clima do dia.
-            </p>
-          </div>
-          <div class="feature-card">
-            <h3>Feito para partilhar</h3>
-            <p>
-              Pratos fartos e acompanhamentos dispostos à mesa para celebrar encontros, almoços
-              em família e boas conversas.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="reserva">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Atendimento</div>
-          <h2 class="section-title">Planeje sua visita ou mesa</h2>
-          <p class="section-sub">
-            Preencha os dados abaixo para montar uma mensagem pronta com seu horário (a partir das
-            14:00) e preferências.
-          </p>
-        </div>
-
-        <div class="reserve-box">
-          <form id="reservaForm">
-            <div class="form-group">
-              <label for="nome">Seu nome</label>
-              <input type="text" id="nome" placeholder="Ex.: Lucas" />
-            </div>
-            <div class="form-group">
-              <label for="pessoas">Quantidade de pessoas</label>
-              <select id="pessoas">
-                <option value="2 pessoas">2 pessoas</option>
-                <option value="4 pessoas" selected>4 pessoas</option>
-                <option value="6 pessoas">6 pessoas</option>
-                <option value="Grupo maior (8+)">Grupo maior (8+)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="horario">Horário desejado (abre às 14:00)</label>
-              <input type="time" id="horario" value="14:30" min="14:00" />
-            </div>
-            <div class="form-group">
-              <label for="obs">Preferência de espaço ou prato</label>
-              <textarea id="obs" rows="2" placeholder="Ex.: Mesa na área externa, interesse em moqueca..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
-              Atualizar mensagem de reserva
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-brand-woodDark p-2 focus:outline-none" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
             </button>
-          </form>
-
-          <div>
-            <label>Prévia da mensagem</label>
-            <div class="preview-msg" id="previewMsg">Olá, Recôncavo Culinária! Gostaria de consultar disponibilidade para 4 pessoas às 14:30.</div>
-            <button type="button" class="btn btn-secondary" id="copyBtn" style="width: 100%;">
-              Copiar mensagem
-            </button>
-            <p id="copyFeedback" style="font-size: 0.82rem; color: var(--terracotta); font-weight: 700; margin-top: 8px; min-height: 20px;"></p>
-          </div>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer>
-    <div class="container footer-wrap">
-      <div>
-        <strong>Recôncavo Culinária</strong> • Salvador • Abre às 14:00
-      </div>
-      <div>
-        Faixa de preço: R$ 80–160 • ★ 4,8 (815)
-      </div>
-    </div>
-  </footer>
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-warmWhite border-b border-amber-900/10 px-6 py-6 transition-all duration-300">
+            <div class="flex flex-col gap-4 font-semibold text-brand-woodDark">
+                <a href="#inicio" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Início</a>
+                <a href="#sobre" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Sobre Nós</a>
+                <a href="#cardapio" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Cardápio</a>
+                <a href="#ambiente" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Ambiente & Fotos</a>
+                <a href="#contato" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Localização & Contato</a>
+                <a href="#reserva" class="mobile-link bg-brand-terracotta text-white text-center py-3 rounded-xl mt-2 font-bold flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Reservar via WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
 
-  <script>
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const dishCards = document.querySelectorAll(".dish-card");
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative min-h-[90vh] flex items-center bg-brand-woodDark text-white overflow-hidden">
+        <!-- Background Overlay Image -->
+        <div class="absolute inset-0 z-0 opacity-40 mix-blend-overlay">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1920" alt="Ambiente Rústico Baiano" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-woodDark via-brand-woodDark/80 to-transparent z-10"></div>
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        const category = btn.dataset.filter;
-        dishCards.forEach((card) => {
-          const matches = category === "todos" || card.dataset.category === category;
-          card.style.display = matches ? "flex" : "none";
-        });
-      });
-    });
-
-    const form = document.getElementById("reservaForm");
-    const previewMsg = document.getElementById("previewMsg");
-    const copyBtn = document.getElementById("copyBtn");
-    const copyFeedback = document.getElementById("copyFeedback");
-
-    function updateMessage() {
-      const nome = document.getElementById("nome").value.trim();
-      const pessoas = document.getElementById("pessoas").value;
-      const horario = document.getElementById("horario").value || "14:00";
-      const obs = document.getElementById("obs").value.trim();
-
-      const saudacao = nome ? `Olá, Recôncavo Culinária! Sou ${nome}.` : "Olá, Recôncavo Culinária!";
-      const detalheExtra = obs ? `\nObservação: ${obs}` : "";
-      previewMsg.textContent = `${saudacao} Gostaria de consultar disponibilidade para ${pessoas} às ${horario}.${detalheExtra}`;
-    }
-
-    form.addEventListener("input", updateMessage);
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      updateMessage();
-      copyFeedback.textContent = "Mensagem atualizada.";
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      updateMessage();
-      try {
-        await navigator.clipboard.writeText(previewMsg.textContent);
-        copyFeedback.textContent = "Mensagem copiada para a área de transferência!";
-      } catch {
-        copyFeedback.textContent = "Selecione e copie o texto da caixa acima.";
-      }
-    });
-  </script>
-</body>
-</html>
-
+        <div class="container mx-auto px-4 md:px-8 py-20 relative z-20 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 bg-brand-terracotta/30 border border-brand-amber/40 text-brand-yellowBg px-4 py-1.5 rounded-full text-sm font-medium backdrop-blur-sm">
+                    <i class="fa-solid fa-pepper-hot text-brand-amber"></i> Sabores autênticos do Recôncavo Baiano
+                </div>
+                <h1 class="font-title text-4xl sm:text-5xl lg:text-6xl font-
